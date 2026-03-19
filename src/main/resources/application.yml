@@ -1,0 +1,21 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: springai-demo01
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+#      chat:
+#        options:
+#          model: qwen3.5:9b
+#          think-option: false
+
+logging:
+  level:
+    # org.springframework.ai: debug
+    # \u73AF\u7ED5\u589E\u5F3A\u76F8\u5173\u7684\u90FD\u5199\u65E5\u5FD7
+    org.springframework.ai.chat.client.advisor: debug
+    # \u6211\u4EEC\u7684\u9879\u76EE\u76EE\u5F55
+    cn.king: debug
