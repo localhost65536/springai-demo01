@@ -8,7 +8,7 @@ import org.springframework.ai.chat.messages.Message;
  * @author: wjl@king.cn
  * @time: 2026/3/19
  * @version: 1.0.0
- * @description:
+ * @description: 封装会话详情
  */
 @NoArgsConstructor
 @Data
@@ -24,6 +24,7 @@ public class MsgVO {
                 break;
             case ASSISTANT:
                 this.role = "assistant";
+                break;
             default:
                 this.role = "";
                 break;

@@ -2,6 +2,7 @@ package cn.king.repository;
 
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,7 @@ import java.util.Map;
 public class ChatHistoryRepositoryImpl implements ChatHistoryRepository {
 
     // 保存到内存中 生产环境存库
+    // k 业务类型, v 会话 id 列表
     private final Map<String, List<String>> chatHistory = new HashMap<>();
 
     // 保存会话 id
@@ -26,7 +28,7 @@ public class ChatHistoryRepositoryImpl implements ChatHistoryRepository {
         // }
         // List<String> chatIdList = chatHistory.get(type);
 
-        List<String> chatIdList = chatHistory.computeIfAbsent(type, k -> List.of());
+        List<String> chatIdList = chatHistory.computeIfAbsent(type, k -> new ArrayList<>());
         if (!chatIdList.contains(chatId)) {
             chatIdList.add(chatId);
         }

@@ -16,11 +16,11 @@ import java.util.List;
  * @author: wjl@king.cn
  * @time: 2026/3/19
  * @version: 1.0.0
- * @description:
+ * @description: 会话历史
  */
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/ai/histiry")
+@RequestMapping("/ai/history")
 public class ChatHistoryController {
 
     private final ChatHistoryRepository chatHistoryRepository;

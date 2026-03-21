@@ -15,6 +15,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ChatConfig {
 
+    // 与模型交互的客户端
     @Bean
     public ChatClient chatClient(OllamaChatModel ollamaChatModel, ChatMemory chatMemory) {
         OllamaChatOptions options = OllamaChatOptions.builder()
@@ -37,13 +38,13 @@ public class ChatConfig {
                 .build();
     }
 
-    // 若在 yml 中编写配置,那么使用下面的方式创建 ChatClient
+    // 若在 yml 中编写配置（模型名、关闭思考模式）,那么使用下面的方式创建 ChatClient
     // @Bean
     // public ChatClient chatClient(OllamaChatModel ollamaChatModel) {
     //     return ChatClient.builder(ollamaChatModel).build();
     // }
 
-    // 记忆如何存储. 测试时使用内存存储
+    // 记忆如何存储. 测试时使用内存存储,生产环境存库
     @Bean
     public ChatMemoryRepository chatMemoryRepository() {
         return new InMemoryChatMemoryRepository();
@@ -53,6 +54,7 @@ public class ChatConfig {
     @Bean
     public ChatMemory chatMemory(ChatMemoryRepository chatMemoryRepository) {
         return MessageWindowChatMemory.builder()
+                // 使用内存存储
                 .chatMemoryRepository(chatMemoryRepository)
                 // 仅保留最近 20 条消息，避免上下文无限增长
                 .maxMessages(20)
